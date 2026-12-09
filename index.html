@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">PI</span>
+                <div>
+                    <p class="eyebrow">Information Center</p>
+                    <h1>Personal Directory</h1>
+                </div>
+            </div>
+            <button class="theme-button" id="themeButton" type="button" aria-label="Toggle theme">☾</button>
+        </header>
+
+        <section class="workspace">
+            <aside class="form-panel">
+                <div class="panel-heading">
+                    <span class="step">01</span>
+                    <div>
+                        <p class="eyebrow">New entry</p>
+                        <h2 id="formTitle">Add a person</h2>
+                    </div>
+                </div>
+
+                <form id="personForm" novalidate>
+                    <input type="hidden" id="editingId">
+
+                    <label for="name">Full name</label>
+                    <div class="input-wrap">
+                        <span>◎</span>
+                        <input type="text" id="name" placeholder="Enter full name" autocomplete="name">
+                    </div>
+                    <small class="error" id="nameError"></small>
+
+                    <label for="phone">Phone number</label>
+                    <div class="input-wrap">
+                        <span>☎</span>
+                        <input type="tel" id="phone" placeholder="10-digit phone number" autocomplete="tel">
+                    </div>
+                    <small class="error" id="phoneError"></small>
+
+                    <label for="email">Email address</label>
+                    <div class="input-wrap">
+                        <span>✉</span>
+                        <input type="email" id="email" placeholder="name@example.com" autocomplete="email">
+                    </div>
+                    <small class="error" id="emailError"></small>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="course">Course</label>
+                            <input type="text" id="course" placeholder="e.g. B.Sc">
+                            <small class="error" id="courseError"></small>
+                        </div>
+                        <div>
+                            <label for="city">City</label>
+                            <input type="text" id="city" placeholder="e.g. Chennai">
+                            <small class="error" id="cityError"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="submitButton">Save person <span>→</span></button>
+                        <button type="button" class="secondary-button" id="cancelButton" hidden>Cancel</button>
+                    </div>
+                </form>
+            </aside>
+
+            <section class="directory-panel">
+                <div class="directory-heading">
+                    <div>
+                        <p class="eyebrow">Database</p>
+                        <h2>People <span id="recordCount">0</span></h2>
+                    </div>
+                    <label class="search-box" for="searchInput">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search records">
+                    </label>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Person</th>
+                                <th>Contact</th>
+                                <th>Course</th>
+                                <th>City</th>
+                                <th><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">＋</div>
+                        <h3>No records found</h3>
+                        <p>Add a person or adjust your search.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
